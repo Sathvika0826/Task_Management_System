@@ -1,0 +1,48 @@
+<div class="dashboard">
+    <div class="stat-card todo-card">
+        <div class="stat-icon">📋</div>
+        <div class="stat-info">
+            <span class="stat-value">{{ todoCount }}</span>
+            <span class="stat-label">To Do</span>
+        </div>
+        <div class="stat-bar">
+            <div class="stat-bar-fill todo-fill" [style.width.%]="totalCount ? (todoCount / totalCount * 100) : 0">
+            </div>
+        </div>
+    </div>
+
+    <div class="stat-card progress-card">
+        <div class="stat-icon">⚡</div>
+        <div class="stat-info">
+            <span class="stat-value">{{ inProgressCount }}</span>
+            <span class="stat-label">In Progress</span>
+        </div>
+        <div class="stat-bar">
+            <div class="stat-bar-fill progress-fill"
+                [style.width.%]="totalCount ? (inProgressCount / totalCount * 100) : 0"></div>
+        </div>
+    </div>
+
+    <div class="stat-card done-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-info">
+            <span class="stat-value">{{ doneCount }}</span>
+            <span class="stat-label">Done</span>
+        </div>
+        <div class="stat-bar">
+            <div class="stat-bar-fill done-fill" [style.width.%]="totalCount ? (doneCount / totalCount * 100) : 0">
+            </div>
+        </div>
+    </div>
+
+    <div class="stat-card total-card">
+        <div class="stat-icon">📊</div>
+        <div class="stat-info">
+            <span class="stat-value">{{ completionRate }}%</span>
+            <span class="stat-label">Completed</span>
+        </div>
+        <div class="stat-bar">
+            <div class="stat-bar-fill total-fill" [style.width.%]="completionRate"></div>
+        </div>
+    </div>
+</div>
